@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Month Power Routine — CSE · MERN · DSA · GYM</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.28.1/tabler-icons.min.css">
+<style>
+:root {
+  --bg0:#0D1117;--bg1:#161B22;--bg2:#1C2128;--bg3:#21262D;
+  --t1:#E6EDF3;--t2:#8D96A0;--t3:#6E7681;
+  --border:#30363D;--r:8px;--rl:14px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Roboto,sans-serif;
+  --mono:'SF Mono','Fira Code',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg0);color:var(--t1);min-height:100vh}
+.wrap{max-width:740px;margin:0 auto;padding:28px 16px 80px}
+
+/* HEADER */
+.hdr{margin-bottom:28px}
+.hdr-title{font-size:24px;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;
+  background:linear-gradient(135deg,#E6EDF3 0%,#6E90C0 60%,#E24B4A 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr-sub{font-size:12px;color:var(--t3);line-height:1.8;margin-bottom:12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.bdg{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid}
+
+/* MACRO SUMMARY BAR */
+.macro-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:24px;padding:16px;background:var(--bg1);border:1px solid var(--border);border-radius:var(--rl)}
+.macro-bar h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:10px;grid-column:1/-1}
+.mp{background:var(--bg0);border:1px solid var(--border);border-radius:var(--r);padding:12px}
+.mp-v{font-size:20px;font-weight:700;font-family:var(--mono)}
+.mp-l{font-size:10px;color:var(--t3);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+.mp-sub{font-size:10px;color:var(--t2);margin-top:4px;line-height:1.5}
+
+/* GYM SPLIT CARD */
+.split-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:24px}
+.split-day{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:8px 4px;text-align:center}
+.sd-name{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;margin-bottom:4px}
+.sd-type{font-size:11px;font-weight:600;line-height:1.3}
+
+/* TABS */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:6px 14px;border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg1);color:var(--t2);transition:all .15s;white-space:nowrap}
+.tab:hover{color:var(--t1);border-color:var(--t3)}
+.tab.on{color:var(--t1);background:var(--bg3);border-color:var(--t1)}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.sv{font-size:18px;font-weight:700;font-family:var(--mono)}
+.sl{font-size:10px;color:var(--t3);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* SECTION LABEL */
+.sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--t3);margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* BLOCK */
+.bl{display:flex;margin-bottom:3px;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:border-color .12s}
+.bl:hover{border-color:var(--t3)}
+.bt{width:74px;flex-shrink:0;padding:10px 8px;background:var(--bg1);display:flex;flex-direction:column;justify-content:center;font-family:var(--mono)}
+.ts{font-size:12px;font-weight:600}
+.te{font-size:10px;color:var(--t3)}
+.bb{flex:1;padding:10px 12px;background:var(--bg0);display:flex;align-items:center;gap:10px}
+.bi{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bx{flex:1}
+.btl{font-size:13px;font-weight:500}
+.bds{font-size:11px;color:var(--t2);line-height:1.5;margin-top:2px}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.dur{font-size:10px;color:var(--t3);flex-shrink:0;min-width:28px;text-align:right;font-family:var(--mono)}
+
+/* TIP BOX */
+.tip{margin-top:16px;padding:14px 16px;background:var(--bg1);border-left:3px solid #1D9E75;border-radius:var(--r);border-top-left-radius:0;border-bottom-left-radius:0}
+.tip h4{font-size:13px;font-weight:600;margin-bottom:8px}
+.tip ul{list-style:none}
+.tip li{font-size:12px;color:var(--t2);line-height:1.7;padding-left:16px;position:relative}
+.tip li::before{content:"→";position:absolute;left:0;color:var(--t3)}
+.tip.gym-tip{border-left-color:#E24B4A}
+.tip.meal-tip{border-left-color:#E09438}
+
+/* MEAL SUMMARY TABLE */
+.meal-table{margin-top:18px;background:var(--bg1);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.meal-table-hd{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.meal-table-hd .total{margin-left:auto;font-size:11px;font-weight:400;color:var(--t3);font-family:var(--mono)}
+.meal-row{display:flex;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--border);gap:12px}
+.meal-row:last-child{border-bottom:none}
+.meal-n{width:24px;height:24px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;font-family:var(--mono);color:#E09438}
+.meal-info{flex:1}
+.meal-name{font-size:13px;font-weight:500}
+.meal-t{font-size:11px;color:#E09438;font-family:var(--mono);margin-top:2px}
+.meal-items{font-size:11px;color:var(--t2);line-height:1.6;margin-top:4px}
+.macro-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:10px;font-weight:600;padding:1px 7px;border-radius:20px}
+
+/* DAY PANEL */
+.day{display:none}
+.day.on{display:block}
+
+/* FOOTER */
+.footer{margin-top:32px;padding:16px;background:var(--bg1);border:1px solid var(--border);border-radius:var(--rl);font-size:12px;color:var(--t2);line-height:1.7}
+.footer strong{color:var(--t1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== HEADER ===== -->
+<div class="hdr">
+  <div class="hdr-title">⚡ 4-Month Power Routine</div>
+  <div class="hdr-sub">CSE University · MERN Stack Development · DSA Mastery · 💪 Gym 7–9 PM Daily · 🍗 Bulk Mode Active</div>
+  <div class="badges">
+    <span class="bdg" style="color:#E24B4A;border-color:rgba(226,75,74,.3);background:rgba(226,75,74,.08)">🏋️ Gym PPL Split</span>
+    <span class="bdg" style="color:#1D9E75;border-color:rgba(29,158,117,.3);background:rgba(29,158,117,.08)">📊 DSA Daily</span>
+    <span class="bdg" style="color:#2175C9;border-color:rgba(33,117,201,.3);background:rgba(33,117,201,.08)">⚛️ MERN Dev</span>
+    <span class="bdg" style="color:#E09438;border-color:rgba(224,148,56,.3);background:rgba(224,148,56,.08)">🍗 ~3,800 kcal/day Bulk</span>
+    <span class="bdg" style="color:#8B6BD8;border-color:rgba(139,107,216,.3);background:rgba(139,107,216,.08)">💼 Career Building</span>
+  </div>
+</div>
+
+<!-- ===== BULK MEAL OVERVIEW ===== -->
+<div class="macro-bar">
+  <h4>🍗 Daily Bulk Nutrition Target</h4>
+  <div class="mp"><div class="mp-v" style="color:#E09438">~3,800</div><div class="mp-l">Calories</div><div class="mp-sub">Caloric surplus for muscle growth</div></div>
+  <div class="mp"><div class="mp-v" style="color:#E24B4A">195–220g</div><div class="mp-l">Protein</div><div class="mp-sub">Eggs · Chicken · Fish · Milk · Dal</div></div>
+  <div class="mp"><div class="mp-v" style="color:#2175C9">480–520g</div><div class="mp-l">Carbs</div><div class="mp-sub">Rice · Ruti · Banana · Oats</div></div>
+  <div class="mp"><div class="mp-v" style="color:#1D9E75">80–95g</div><div class="mp-l">Fats</div><div class="mp-sub">Peanut butter · Eggs · Full-fat milk</div></div>
+</div>
+
+<!-- ===== GYM SPLIT OVERVIEW ===== -->
+<div class="split-grid">
+  <div class="split-day"><div class="sd-name">Sun</div><div class="sd-type" style="color:#2175C9">Pull #2</div></div>
+  <div class="split-day"><div class="sd-name">Mon</div><div class="sd-type" style="color:#E09438">Push #1</div></div>
+  <div class="split-day"><div class="sd-name">Tue</div><div class="sd-type" style="color:#1D9E75">Pull #1</div></div>
+  <div class="split-day"><div class="sd-name">Wed</div><div class="sd-type" style="color:#E24B4A">Legs #1</div></div>
+  <div class="split-day"><div class="sd-name">Thu</div><div class="sd-type" style="color:#E09438">Push #2</div></div>
+  <div class="split-day"><div class="sd-name">Fri</div><div class="sd-type" style="color:#E24B4A">Legs #2</div></div>
+  <div class="split-day"><div class="sd-name">Sat</div><div class="sd-type" style="color:#8B6BD8">Arms+Core</div></div>
+</div>
+
+<!-- ===== TABS ===== -->
+<div class="tabs">
+  <button class="tab on" onclick="show('mon',this)">🏫 Monday</button>
+  <button class="tab" onclick="show('tue',this)">🏫 Tuesday</button>
+  <button class="tab" onclick="show('wed',this)">🏫 Wednesday</button>
+  <button class="tab" onclick="show('thu',this)">🌅 Thursday</button>
+  <button class="tab" onclick="show('sun',this)">🖥️ Sunday</button>
+  <button class="tab" onclick="show('fri',this)">🔥 Friday</button>
+  <button class="tab" onclick="show('sat',this)">📚 Saturday</button>
+  <button class="tab" onclick="show('min',this)">⚡ Minimal</button>
+</div>
+
+<!-- ================================================================ -->
+<!-- MONDAY -->
+<!-- ================================================================ -->
+<div id="mon" class="day on">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">1h</div><div class="sl">DSA Study</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">0h</div><div class="sl">MERN Build</div></div>
+    <div class="stat"><div class="sv" style="color:#C07B31">~9h</div><div class="sl">University</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Push 💪</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,800+</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#C07B31"></div>University</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Main Meal</div>
+    <div class="leg"><div class="ld" style="background:#3BAA7C"></div>Snack</div>
+    <div class="leg"><div class="ld" style="background:#6E7681"></div>Rest/Routine</div>
+  </div>
+
+  <div class="sec">Morning — Wake up + DSA before the storm</div>
+  <div class="bl"><div class="bt"><div class="ts">5:30</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-sun" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Wake up + morning routine</div><div class="bds">No phone for 15 min. Freshen up, drink 500ml water immediately. Write 3 goals for today on paper. Light stretching (5 min). This is the most important 30 min of your day — set the tone.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA — 1 LeetCode problem (easy or medium)</div><div class="bds">25 min solo attempt with no hints. If stuck, read 1 hint only — not the full solution. After solving, read the top-voted solution and write down time/space complexity in a dedicated notebook. Morning brain = sharpest brain.</div></div><div class="dur">1h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">7:45</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Bulk Breakfast + pack university food</div><div class="bds">4–5 whole eggs (scrambled or fried) · 2 cups cooked rice or 3 ruti · 1 glass full-fat milk (250ml) · 1–2 bananas · 2 tbsp peanut butter. Pack snacks the night before: mixed nuts (30g) + banana for 10:15 AM and PB sandwich + chocolate milk for 2:30 PM.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~820 kcal · 44g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:45</div><div class="te">8:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-bus" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Commute to university</div><div class="bds">Listen to a tech podcast or a NeetCode/Fireship YouTube explainer (passive learning during travel). No heavy cognitive work — save focus for the labs ahead.</div></div><div class="dur">15m</div></div></div>
+
+  <div class="sec">University — 8:00 AM to 5:00 PM (OS Lab + COA Lab + Research Methodology + OOP2 Theory)</div>
+  <div class="bl"><div class="bt"><div class="ts">8:00</div><div class="te">10:20</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-terminal" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Operating System — Lab (Sec L)</div><div class="bds">OS Lab: process management, scheduling algorithms, system calls. Complete every task — lab marks count heavily. In spare moments between tasks, mentally revisit your morning DSA problem and think about where that pattern appears in OS design.</div></div><div class="dur">2h 20m</div><span class="tag" style="background:#2A1A08;color:#C07B31">OS Lab</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:20</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-apple" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack 1 — Eat BEFORE COA Lab starts (no break until 12:40)</div><div class="bds">Mixed nuts (30g) + 1 banana. Eat this right before 10:20 begins — COA Lab runs 2hr 20min with no official break. Running on empty through that session will hurt your focus and your mood.</div></div><div class="dur">5m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:20</div><div class="te">12:40</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-cpu" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Computer Organization & Architecture — Lab (Sec G/X)</div><div class="bds">COA Lab: digital logic, assembly language, memory hierarchy exercises. Directly connected to your OS Lab from earlier — these subjects are deeply interlinked. Write down 1 question per session to look up later.</div></div><div class="dur">2h 20m</div><span class="tag" style="background:#2A1A08;color:#C07B31">COA Lab</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">12:40</div><div class="te">1:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍚 Meal 2 — Quick lunch (20-min window — don't miss it!)</div><div class="bds">University canteen or packed tiffin box: rice + dal + chicken/egg curry. Eat fast — Research Methodology starts at 1:00 PM sharp. Skipping this 20-min meal will wreck your afternoon energy entirely. Non-negotiable.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~720 kcal · 38g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">1:00</div><div class="te">2:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-microscope" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Research Methodology (Sec D/H/M/P/U)</div><div class="bds">Research design, literature reviews, statistical methods. This subject directly helps with your final-year project proposal. Take notes actively — understanding research methodology separates good CS graduates from mediocre ones.</div></div><div class="dur">1h 30m</div><span class="tag" style="background:#2A1A08;color:#C07B31">Research</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">2:30</div><div class="te">3:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-banana" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🍌 Snack 2 + 30-min rest before OOP2 (go outside)</div><div class="bds">Chocolate milk (250ml) + 2 bananas OR PB sandwich. Sit outside for 10 min — genuine fresh air and a physical break. You have been in lectures since 8 AM. OOP2 Theory requires concentration. A mental reset here is essential.</div></div><div class="dur">30m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~440 kcal · 18g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">3:00</div><div class="te">5:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-code" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Object Oriented Programming 2 — Theory (Sec BB)</div><div class="bds">OOP2 concepts — design patterns (Factory, Observer, Strategy, Composite) map directly to React component architecture and Node.js design. Every OOP pattern you learn today has a MERN equivalent. Treat this as free MERN architecture education.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#C07B31">OOP2</span></div></div>
+
+  <div class="sec">Post-University → Pre-Gym</div>
+  <div class="bl"><div class="bt"><div class="ts">5:00</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-home" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Commute home + decompress</div><div class="bds">No studying during commute. Just music or silence. You have been cognitively active since 5:30 AM — that's nearly 12 hours. Your brain needs downtime to consolidate before gym. Protect it.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">5:30</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel (90 min before gym)</div><div class="bds">2 cups rice + 2 eggs or 100g chicken breast + 1–2 bananas + 1 glass milk. Eating 60–90 min before gym gives maximum energy without bloating during lifts. Do NOT go to gym on an empty stomach when bulking — performance drops 20–30%.</div></div><div class="dur">30m</div><span class="tag" style="background:#2A1A08;color:#E09438">~580 kcal · 32g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:30</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-run" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Travel to gym + dynamic warm-up</div><div class="bds">Arrive 10 min early. Dynamic warm-up: 5 min treadmill brisk walk, arm circles, hip rotations, 10 bodyweight squats, 10 push-ups. Reduces injury risk significantly and improves max lift performance.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — PUSH DAY #1 (Chest · Shoulders · Triceps)</div><div class="bds">Bench Press 4×8 → Incline DB Press 3×10 → Overhead Press 3×10 → Lateral Raises 3×15 → Tricep Pushdown 3×12 → Skull Crushers 3×10. Progressive overload: add 2.5–5 kg every 1–2 weeks. Log every single set and weight. No log = no progress.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">PUSH 🔥</span></div></div>
+
+  <div class="sec">Post-Gym — Recovery + Wind Down</div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + commute home + rehydrate</div><div class="bds">Cold-to-warm shower. Drink 500–750ml water on the way back. Dehydration post-workout slows protein synthesis measurably. Don't skip hydration just because you're tired.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner (most important meal)</div><div class="bds">2–3 cups rice + 200g chicken/beef/fish + 2 eggs + 1 cup dal + mixed vegetables. High protein + carbs within 60 min post-workout = your muscles absorb nutrients at near-maximum efficiency right now. This is the meal that builds you. Never skip it.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~920 kcal · 62g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Quick review + plan tomorrow + 1 git commit</div><div class="bds">10 min: write 1 thing learned from each subject today. 10 min: write tomorrow's 3 specific tasks. 10 min: 1 git commit — even adding a comment to existing code counts. Then close the laptop. No coding after 10:45 PM.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:45</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Snack 5 — Before-bed slow protein (bulk essential)</div><div class="bds">1 glass warm full-fat milk (300ml) + 2 boiled eggs. Casein protein in milk releases slowly over 7–8 hours, feeding muscle repair during sleep. This is proven to increase overnight muscle protein synthesis by 22%. Non-negotiable for bulk.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 6.5 hours (muscle builds here, not in the gym)</div><div class="bds">No screen 20 min before sleep. Sleep is when 90% of muscle protein synthesis and ALL memory consolidation happens. 6.5h on the heaviest day of the week is sufficient and necessary. Do NOT sacrifice sleep for extra study — it makes both worse.</div></div><div class="dur">6.5h</div></div></div>
+
+  <div class="tip">
+    <h4>Monday: The hardest day — accept it, don't fight it</h4>
+    <ul>
+      <li>Monday = 9h university + 2h gym. No MERN development today. This is intentional and correct. Don't create guilt over it.</li>
+      <li>The 1h morning DSA block is your only pure study time today — treat it as sacred. Even on the worst Monday, this doesn't get cut.</li>
+      <li>Pack ALL food the night before: snacks in your bag (nuts + banana), and a tiffin box lunch. Scrambling at 12:40 PM will break your schedule and your mood.</li>
+      <li>Monday Push Day: focus on heavy compound movements. Bench press and overhead press are your core lifts for this session.</li>
+      <li>Daily total: ~4,220 kcal · ~230g protein. Monday's load demands maximum nutrition. This is fuel, not indulgence.</li>
+    </ul>
+  </div>
+
+  <div class="meal-table">
+    <div class="meal-table-hd">📋 Monday Full Meal Log <span class="total">~4,220 kcal · ~230g protein</span></div>
+    <div class="meal-row"><div class="meal-n">1</div><div class="meal-info"><div class="meal-name">Bulk Breakfast</div><div class="meal-t">7:00 AM</div><div class="meal-items">5 eggs (scrambled) · 2 cups rice · 250ml full-fat milk · 1 banana · 2 tbsp peanut butter</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">820 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">44g protein</span></div></div></div>
+    <div class="meal-row"><div class="meal-n">2</div><div class="meal-info"><div class="meal-name">Snack 1 (University)</div><div class="meal-t">10:15 AM — before COA Lab</div><div class="meal-items">30g mixed nuts (peanuts + almonds) · 1 banana</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">380 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">12g protein</span></div></div></div>
+    <div class="meal-row"><div class="meal-n">3</div><div class="meal-info"><div class="meal-name">Quick Lunch</div><div class="meal-t">12:40 PM — 20-min window</div><div class="meal-items">2 cups rice · 1 cup dal · 150g chicken curry · mixed vegetable sabji</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">720 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">38g protein</span></div></div></div>
+    <div class="meal-row"><div class="meal-n">4</div><div class="meal-info"><div class="meal-name">Snack 2 (University)</div><div class="meal-t">2:30 PM — before OOP2</div><div class="meal-items">Chocolate milk (250ml) · 2 bananas OR peanut butter sandwich</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">440 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">18g protein</span></div></div></div>
+    <div class="meal-row"><div class="meal-n">5</div><div class="meal-info"><div class="meal-name">Pre-Workout Meal</div><div class="meal-t">5:30 PM — 90 min before gym</div><div class="meal-items">2 cups rice · 2 eggs or 100g chicken · 1 banana · 1 glass milk</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">580 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">32g protein</span></div></div></div>
+    <div class="meal-row"><div class="meal-n">6</div><div class="meal-info"><div class="meal-name">Post-Workout Dinner</div><div class="meal-t">9:30 PM — within 60 min post-gym</div><div class="meal-items">3 cups rice · 200g chicken/beef/fish · 2 eggs · 1 cup dal · vegetables</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">920 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">62g protein</span></div></div></div>
+    <div class="meal-row"><div class="meal-n">7</div><div class="meal-info"><div class="meal-name">Before-Bed Protein</div><div class="meal-t">10:45 PM — slow-release overnight</div><div class="meal-items">300ml warm full-fat milk · 2 boiled eggs</div><div class="macro-pills"><span class="pill" style="background:rgba(224,148,56,.12);color:#E09438">360 kcal</span><span class="pill" style="background:rgba(226,75,74,.12);color:#E24B4A">24g protein</span></div></div></div>
+  </div>
+</div><!-- END MONDAY -->
+
+<!-- ================================================================ -->
+<!-- TUESDAY -->
+<!-- ================================================================ -->
+<div id="tue" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">1.5h</div><div class="sl">DSA Study</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">2h</div><div class="sl">MERN Build</div></div>
+    <div class="stat"><div class="sv" style="color:#C07B31">~7h</div><div class="sl">University</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Pull 💪</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,800</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#2175C9"></div>MERN</div>
+    <div class="leg"><div class="ld" style="background:#C07B31"></div>University</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Meal</div>
+  </div>
+
+  <div class="sec">Morning</div>
+  <div class="bl"><div class="bt"><div class="ts">5:30</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-sun" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Wake up + morning routine</div><div class="bds">Phone off, 500ml water, set today's 3 goals. Tuesday's goals: "1 DSA problem + MERN session after class + Pull day at gym."</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA — 1 problem (continue Monday's pattern topic)</div><div class="bds">Spaced repetition: solving the same pattern category 2 days in a row doubles retention. If Monday was arrays, do arrays today. 25 min solo attempt → 1 hint → analyze optimal solution. Write down the pattern name.</div></div><div class="dur">1h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">7:45</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Bulk Breakfast + commute prep</div><div class="bds">4–5 eggs + rice/ruti + full-fat milk + banana + PB. Same meal structure every day reduces decision fatigue and keeps calorie consistency. Pack snacks: nuts + banana for 10 AM break.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~820 kcal · 44g P</span></div></div>
+
+  <div class="sec">University — 8:00 AM to 2:40 PM (OS Theory + COA Theory + SE Theory)</div>
+  <div class="bl"><div class="bt"><div class="ts">8:00</div><div class="te">10:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-terminal" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Operating System — Theory (Sec L)</div><div class="bds">OS theory: processes, threads, deadlocks, memory management. Node.js is fundamentally built on OS-level concepts — event loop, libuv, non-blocking I/O. Pay attention — this makes you a better backend developer.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#C07B31">OS Theory</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:00</div><div class="te">10:20</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-apple" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack 1 — 20-min break between classes</div><div class="bds">Mixed nuts + 1 banana. Step outside for 5 minutes. Short physical movement between seated sessions resets concentration. You have COA Theory and then SE Theory ahead.</div></div><div class="dur">20m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:20</div><div class="te">12:20</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-cpu" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Computer Organization & Architecture — Theory (Sec G/X)</div><div class="bds">COA theory: CPU architecture, instruction pipelines, cache hierarchies. Understanding cache helps you write performant MongoDB queries and optimize Node.js. Cross-subject connections make both easier.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#C07B31">COA Theory</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">12:20</div><div class="te">12:40</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍚 Meal 2 — Quick lunch before SE Theory</div><div class="bds">20-min window. Canteen or packed: rice + dal + chicken. SE Theory starts at 12:40 — being hungry during a 2-hour theory class destroys retention. This is an investment in the next 2 hours of learning.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~720 kcal · 38g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">12:40</div><div class="te">2:40</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-sitemap" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Software Engineering — Theory (Sec AA)</div><div class="bds">SE theory: SDLC, Agile, design patterns, testing methodologies. Agile sprints, user stories, and MVP concepts translate directly to how you build and present your MERN project. SE theory makes your portfolio look professional.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#C07B31">SE Theory</span></div></div>
+
+  <div class="sec">Afternoon — Best study window of the week (2.5h free!)</div>
+  <div class="bl"><div class="bt"><div class="ts">2:40</div><div class="te">3:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-moon" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Full lunch + rest (no laptop — mandatory)</div><div class="bds">Eat properly if the 12:20 meal was rushed. 15–20 min nap if needed. The 3:30–5:30 PM MERN window is your most productive study block of Tuesday. Don't enter it running on fumes.</div></div><div class="dur">50m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">3:30</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-code" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">⚛️ MERN — Focused build session</div><div class="bds">Plan first (15 min): write exactly what feature or component you're building today. Then code. No passive tutorials — if you watch something, immediately pause and replicate it from scratch. This is where your project actually gets built. Commit before you stop.</div></div><div class="dur">2h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">5:30</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-refresh" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA problem 2 + career action (30 min)</div><div class="bds">1 easy LeetCode (20 min, fast pass — same pattern, different problem). Then 10 min LinkedIn: post a progress update, apply to 1 internship, or send 1 connection request. Small daily career habit = major 4-month opportunity pipeline.</div></div><div class="dur">30m</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA + Career</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel</div><div class="bds">2 cups rice + 2 eggs + 1–2 bananas + milk. Same formula as Monday. Push today's code commit first, then head to gym. Do not leave without committing — rule without exceptions.</div></div><div class="dur">30m</div><span class="tag" style="background:#2A1A08;color:#E09438">~580 kcal · 30g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — PULL DAY #1 (Back · Biceps · Rear Delts)</div><div class="bds">Deadlifts 4×6 → Lat Pulldown 4×8 → Barbell Row 3×8 → Cable Row 3×10 → Face Pulls 3×15 → Barbell Curl 3×10 → Hammer Curl 3×12. Deadlifts are the king of all bulk movements. Focus on form before weight. Back is the foundation of a strong physique.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">PULL 🔥</span></div></div>
+
+  <div class="sec">Post-Gym Night</div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + commute + hydrate</div><div class="bds">500–750ml water. After a Pull day, your lats and biceps are pumped and need protein immediately. Get home, eat the post-workout meal within 60 minutes.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner</div><div class="bds">Same as Monday: 2–3 cups rice + 200g protein + 2 eggs + dal + vegetables. Post-Pull day: back and bicep repair requires high protein. This meal cannot be replaced with a protein bar.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~920 kcal · 62g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Review + plan tomorrow + git commit</div><div class="bds">Write what you built in MERN today. Push the commit if not done. Write 3 tasks for Wednesday. Check: did you do DSA problem 2? LinkedIn action? Wednesday is heavy — prepare mentally tonight.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:45</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein</div><div class="bds">Warm milk (300ml) + 2 boiled eggs. Post-Pull day: your lats and biceps spend the night rebuilding with this protein. Same ritual every night — the consistency is the point.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 6.5 hours</div><div class="bds">No screens after 10:45. Tuesday is your best all-around weekday: study + MERN + gym. Sleep with the satisfaction of a complete day. Wednesday comes early and heavy.</div></div><div class="dur">6.5h</div></div></div>
+
+  <div class="tip">
+    <h4>Tuesday: Your best balanced weekday</h4>
+    <ul>
+      <li>Tuesday has the most breathing room: classes end at 2:40 PM, giving you a clean 2h MERN afternoon window.</li>
+      <li>The 3:30–5:30 PM MERN block is your most productive build slot of the week. Guard it. If someone suggests plans, defer to another day.</li>
+      <li>Tuesday = Pull Day. Deadlifts are non-negotiable — they trigger the highest testosterone response of any exercise. Focus on form.</li>
+      <li>DSA problem 2 + LinkedIn in 30 min at 5:30 PM: this is the micro-habit that separates people who get internships from those who don't.</li>
+    </ul>
+  </div>
+</div><!-- END TUESDAY -->
+
+<!-- ================================================================ -->
+<!-- WEDNESDAY -->
+<!-- ================================================================ -->
+<div id="wed" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">1h</div><div class="sl">DSA Study</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">0h</div><div class="sl">MERN Build</div></div>
+    <div class="stat"><div class="sv" style="color:#C07B31">~9.5h</div><div class="sl">University</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Legs 🦵</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,900+</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#C07B31"></div>University</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Meal</div>
+    <div class="leg"><div class="ld" style="background:#3BAA7C"></div>Snack</div>
+  </div>
+
+  <div class="sec">Morning</div>
+  <div class="bl"><div class="bt"><div class="ts">5:30</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-sun" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Wake up + morning routine</div><div class="bds">Wednesday is objectively the heaviest day: 9.5h university + Leg Day gym. The mindset: "Today I just need to show up and execute." Accept the difficulty — that's what makes progress.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA — 1 problem (your ONLY pure study block today)</div><div class="bds">Wednesday morning DSA is especially valuable — it's the only uninterrupted cognitive work you'll do today. 25 min attempt, 1 hint if needed, full solution analysis. Morning brain on Wednesday is better than no study at all.</div></div><div class="dur">1h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">7:45</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Bulk Breakfast (eat more today — Leg Day requires it)</div><div class="bds">5 eggs + 2.5 cups rice + full-fat milk + 2 bananas + 2 tbsp PB. Eat extra today. Wednesday Leg Day burns the most calories of the week. Pack 2 snacks: nuts+banana for 10 AM, and PB sandwich for 2:30 PM.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~900 kcal · 48g P</span></div></div>
+
+  <div class="sec">University — 8:00 AM to 5:20 PM (the heaviest class day)</div>
+  <div class="bl"><div class="bt"><div class="ts">8:00</div><div class="te">10:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-terminal" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Operating System — Theory (Sec L)</div><div class="bds">OS theory: synchronization, semaphores, virtual memory, file systems. Ask at least 1 question per class — active participation keeps you awake and doubles retention on heavy days like this.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#C07B31">OS Theory</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:00</div><div class="te">10:20</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-apple" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack 1 — 20-min break (energy management is critical today)</div><div class="bds">Nuts + banana. Step outside, get fresh air for 5 min. You have COA Theory + Research Methodology + OOP2 Lab ahead. Today is a marathon — fuel and pace yourself.</div></div><div class="dur">20m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:20</div><div class="te">12:20</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-cpu" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Computer Organization & Architecture — Theory (Sec G/X)</div><div class="bds">COA theory continued. Wednesday COA often goes deeper than Tuesday. Note concepts that connect to OS from this morning — cross-subject pattern recognition is a sign of deep learning.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#C07B31">COA Theory</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">12:20</div><div class="te">1:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍚 Meal 2 — Lunch (40-min window today — a real gift)</div><div class="bds">Better than Monday's 20 min: rice + dal + chicken curry + vegetable. Sit down, eat slowly, rest your eyes from screens for 5 min. Research Methodology starts at 1:00 PM. This is your proper midday recovery.</div></div><div class="dur">40m</div><span class="tag" style="background:#2A1A08;color:#E09438">~820 kcal · 45g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">1:00</div><div class="te">2:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-microscope" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Research Methodology (Sec D/H/M/P/U)</div><div class="bds">Connect today's topic to your potential final-year project. Ask yourself: "What research methodology would my project use — quantitative, qualitative, or mixed?" This kind of applied thinking turns lectures into useful knowledge.</div></div><div class="dur">1h 30m</div><span class="tag" style="background:#2A1A08;color:#C07B31">Research</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">2:30</div><div class="te">3:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-banana" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🍌 Snack 2 + rest before OOP2 Lab (2h 20m non-stop ahead)</div><div class="bds">PB sandwich or chocolate milk + banana. OOP2 Lab runs 3:00–5:20 PM. Eating enough now means no hunger mid-lab. Go outside, walk for 5 min. This short break separates a focused lab from a miserable one.</div></div><div class="dur">30m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~440 kcal · 18g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">3:00</div><div class="te">5:20</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-code" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Object Oriented Programming 2 — Lab (Sec BB)</div><div class="bds">OOP2 Lab: implementing patterns in code. When you recognize a Design Pattern from SE Theory — note it. When you see how a Java OOP structure maps to a React component pattern — that's the connection that turns textbook knowledge into real skill.</div></div><div class="dur">2h 20m</div><span class="tag" style="background:#2A1A08;color:#C07B31">OOP2 Lab</span></div></div>
+
+  <div class="sec">Post-University → Pre-Gym (tight window)</div>
+  <div class="bl"><div class="bt"><div class="ts">5:20</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-home" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Commute home + get ready fast</div><div class="bds">Get home, drop bag, change to gym clothes immediately. Priority: eat pre-workout meal FAST. You have roughly 1 hour before gym. Do not sit and watch phone — momentum matters.</div></div><div class="dur">40m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel (eat immediately, no time for full rice)</div><div class="bds">2 bananas + 3 tbsp peanut butter + 1 glass milk + protein shake if available. Fast-digesting carbs today — you don't have time for a full rice meal. Simple and effective. Gym in 30 min.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~500 kcal · 28g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — LEG DAY #1 (Quads · Hamstrings · Glutes · Calves)</div><div class="bds">Squats 4×8 → Leg Press 3×12 → Romanian Deadlift 3×10 → Leg Curl 3×12 → Leg Extension 3×12 → Calf Raises 4×15. Legs are 60% of your muscle mass. Leg Day is the most mentally tough — but it triggers the highest growth hormone response in the body. Push through.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">LEGS 🦵</span></div></div>
+
+  <div class="sec">Post-Gym Night (keep it minimal — you earned rest)</div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + hydrate well (legs need extra water)</div><div class="bds">750ml–1L water. Leg muscles store the most glycogen — they need maximum hydration for overnight repair. Stretch your quads and calves for 5 min in the shower area if possible.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner (eat BIG after Leg Day)</div><div class="bds">3 cups rice + 220g chicken/beef + 2 eggs + dal + extra vegetables. Post-Leg Day is when you need the MOST calories of the week. Squats and deadlifts create the biggest hormonal muscle-building response. Feed that window generously.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~960 kcal · 65g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:35</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Minimal review only — Wednesday is a rest-brain night</div><div class="bds">Just write: 1 thing understood today in any subject + push any code changes. Look at tomorrow's schedule: Thursday has a free morning — plan your MERN session. Do NOT open your project or start coding tonight.</div></div><div class="dur">20m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:35</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein (critical after Leg Day)</div><div class="bds">Warm milk (300ml) + 2 boiled eggs. Post-Leg Day recovery requires maximum overnight protein. Your quads, hamstrings, and glutes are broken down — this meal is the first step in repairing them.</div></div><div class="dur">25m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 6.5 hours (non-negotiable tonight)</div><div class="bds">Wednesday is arguably your most demanding day: longest class day + Leg Day. This sleep is mandatory recovery. Anyone who says to sacrifice sleep for more coding after this schedule is giving you advice that will end your routine by month 2.</div></div><div class="dur">6.5h</div></div></div>
+
+  <div class="tip">
+    <h4>Wednesday: Survive mode — and that's completely okay</h4>
+    <ul>
+      <li>Wednesday = 9.5h classes + 2h gym. MERN development is not expected today. Do not feel guilty about this — the schedule is designed this way intentionally.</li>
+      <li>Leg Day on Wednesday is placed here because you can't talk yourself out of going when it's in the middle of a long school day. The structure forces accountability.</li>
+      <li>The 40-min lunch window (12:20–1:00 PM) is a real rest opportunity on Wednesday. Use it: sit down, eat properly, rest your eyes.</li>
+      <li>Post Leg Day: eat the most of any day this week. Squats and Romanian deadlifts burn more calories than any other exercises and create the strongest growth signal.</li>
+      <li>Wednesday night: no MERN, no extra study. Restore energy for Thursday morning — which is your free-morning goldmine this week.</li>
+    </ul>
+  </div>
+</div><!-- END WEDNESDAY -->
+
+<!-- ================================================================ -->
+<!-- THURSDAY -->
+<!-- ================================================================ -->
+<div id="thu" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">2h</div><div class="sl">DSA Deep</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">3h</div><div class="sl">MERN Build</div></div>
+    <div class="stat"><div class="sv" style="color:#C07B31">~5h</div><div class="sl">Afternoon Uni</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Push #2 💪</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,800</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#2175C9"></div>MERN</div>
+    <div class="leg"><div class="ld" style="background:#C07B31"></div>University</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Meal</div>
+  </div>
+
+  <div class="sec">Morning — NO CLASSES until 12:40 PM. Use this time like it's gold. 🎯</div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-sun" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Wake up (reward for Wednesday's grind — no 5:30 alarm)</div><div class="bds">No class until 12:40 PM. Slow start. Proper morning routine without rush. Drink water, stretch, and mentally prepare for a high-output morning. Thursday is your hidden powerhouse day.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:30</div><div class="te">7:30</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA — Problem 1 (try medium-to-hard — push yourself)</div><div class="bds">After 3 days of the same pattern, attempt a medium or hard on Thursday. 30 min solo → hints → solution analysis. Write the pattern, time complexity, and a 1-sentence explanation of the key insight. Thursday DSA is your weekly progress benchmark.</div></div><div class="dur">1h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:30</div><div class="te">8:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Full Bulk Breakfast (take your time today)</div><div class="bds">5 eggs + 2.5 cups rice + full-fat milk + 2 bananas + 2 tbsp PB. No rushing today. Eat fully, sit at the table and think about what you're building in MERN this morning. A calm breakfast before a deep work session makes a real difference.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~880 kcal · 48g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">8:15</div><div class="te">11:15</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-building" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">⚛️ MERN — Major build session (3h, biggest block of the week)</div><div class="bds">This is your biggest and most important MERN block of the week. Plan first (15 min): write the specific feature or component you're building. Pomodoro 50/10. Build, break, debug, commit. Aim for 2–3 meaningful commits. No tutorials unless genuinely stuck — build first, learn by breaking.</div></div><div class="dur">3h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN 🔥</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:15</div><div class="te">11:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-refresh" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA — Problem 2 (easy, fast pass after MERN session)</div><div class="bds">Switch mental gears. 1 easy LeetCode — 20 min max. After 3h of MERN, your brain needs a mode shift. Write the pattern name and move on. Streak maintenance is the goal for this one.</div></div><div class="dur">30m</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:45</div><div class="te">12:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍚 Meal 2 — Lunch before heading to university</div><div class="bds">Full meal at home: rice + dal + chicken + vegetables. Leave by 12:10 PM — SE Lab starts at 12:40. Eating at home before commute means you don't rush at the canteen or worse, go hungry into a 5-hour lab block.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~820 kcal · 45g P</span></div></div>
+
+  <div class="sec">University — 12:40 PM to 5:20 PM (SE Lab + OOP2 Lab)</div>
+  <div class="bl"><div class="bt"><div class="ts">12:40</div><div class="te">3:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-sitemap" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Software Engineering — Lab (Sec AA)</div><div class="bds">SE Lab: system design, UML diagrams, prototyping, software testing. The design principles here directly apply to how you architect your MERN project. Treat SE Lab as free mentorship on professional software design — use it.</div></div><div class="dur">2h 20m</div><span class="tag" style="background:#2A1A08;color:#C07B31">SE Lab</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">~3:00</div><div class="te">~3:10</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-apple" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack between SE Lab and OOP2 Lab</div><div class="bds">Nuts + banana from your bag. 5-min break between back-to-back labs. Stand, stretch, breathe. Two lab sessions at university + morning deep work = already a massive day.</div></div><div class="dur">10m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">3:00</div><div class="te">5:20</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-code" style="font-size:15px;color:#C07B31"></i></div><div class="bx"><div class="btl">📚 Object Oriented Programming 2 — Lab (Sec BB)</div><div class="bds">OOP2 Lab: Composite, Iterator, and Strategy patterns in Java/C++ map 1:1 to React patterns. Every time you implement a pattern in OOP2 lab, mentally map it to a React equivalent. This is the highest-value cross-subject connection you can make this semester.</div></div><div class="dur">2h 20m</div><span class="tag" style="background:#2A1A08;color:#C07B31">OOP2 Lab</span></div></div>
+
+  <div class="sec">Post-University → Gym</div>
+  <div class="bl"><div class="bt"><div class="ts">5:20</div><div class="te">6:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-home" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Commute home + change + refuel</div><div class="bds">Get home, change into gym clothes. Drink water. Thursday is massive output: 3h MERN + 2h DSA + 5h labs + gym ahead. You're doing well. Focus shifts to physical mode now.</div></div><div class="dur">40m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel</div><div class="bds">2 bananas + PB sandwich + milk. Tomorrow is Friday (free day) — you can push harder in gym today knowing you have full recovery time ahead. Standard pre-workout fuel formula.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~520 kcal · 26g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — PUSH DAY #2 (Incline focus, different angles)</div><div class="bds">Incline Bench Press 4×8 → DB Press 3×10 → Arnold Press 3×10 → Cable Lateral Raise 3×15 → Overhead Tricep Extension 3×12 → Dips 3×10. Use different exercises from Monday Push to hit chest and shoulders from new angles. Try to beat Monday's total volume.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">PUSH #2 🔥</span></div></div>
+
+  <div class="sec">Post-Gym Night</div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + hydrate</div><div class="bds">500ml water. Thursday Push #2 means your chest and shoulders are getting double stimulus this week — that's progressive enough for significant growth by month 4.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner</div><div class="bds">3 cups rice + 200g protein + 2 eggs + dal. Biggest output day of the week (3h MERN + 2h DSA + 5h labs + 2h gym). Your body burned more fuel than almost any other day. Feed it fully.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~920 kcal · 62g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Review + plan Friday (your full free grind day)</div><div class="bds">Write: 1 MERN feature to finish Friday. 3 DSA problems you want to tackle. 1 career action for the week. Push commits. Friday is your highest-output free day — plan it tonight so you start without friction.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:45</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein</div><div class="bds">Warm milk + 2 boiled eggs. Post-Push #2 means chest and triceps get overnight protein synthesis. Same ritual, same results, same consistent bulk progress.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 7.5 hours (no 5:30 AM alarm Friday)</div><div class="bds">Friday is a free day — set alarm for 7:00 AM. You did massive output today: 3h MERN + 2h DSA + 5h labs + 2h gym. Deep sleep is your reward and your performance booster for tomorrow's full grind day.</div></div><div class="dur">7.5h</div></div></div>
+
+  <div class="tip">
+    <h4>Thursday: Your hidden powerhouse day</h4>
+    <ul>
+      <li>Thursday's free morning (6–12 AM) is the most protected and productive block of the week. 3h of undisturbed MERN is where your portfolio project actually gets built.</li>
+      <li>Thursday might have the highest total output of the week: 3h MERN + 2h DSA + 5h labs + 2h gym = exceptional day by any measure.</li>
+      <li>SE Lab and OOP2 Lab back-to-back is tough, but both directly feed your MERN skills. You're learning the same concepts from three different angles.</li>
+      <li>Thursday Push #2: incline focus and DB work hits your chest from angles that flat bench press misses. This variety is what turns strength into visible size.</li>
+      <li>Sleep 7.5h tonight — the best recovery sleep of your week. No early obligation Friday.</li>
+    </ul>
+  </div>
+</div><!-- END THURSDAY -->
+
+<!-- ================================================================ -->
+<!-- SUNDAY -->
+<!-- ================================================================ -->
+<div id="sun" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">2.5h</div><div class="sl">DSA Deep</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">5.5h</div><div class="sl">MERN Build</div></div>
+    <div class="stat"><div class="sv" style="color:#8B6BD8">1h</div><div class="sl">Career</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Pull #2 💪</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,600</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#2175C9"></div>MERN</div>
+    <div class="leg"><div class="ld" style="background:#8B6BD8"></div>Career</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Meal</div>
+  </div>
+
+  <div class="sec">Morning — Full free day. Biggest output day of the week.</div>
+  <div class="bl"><div class="bt"><div class="ts">6:30</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-sun" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Slow morning — wake up + skim last week's DSA notes</div><div class="bds">No rush. While drinking water, re-read your last 3 DSA problem solutions for 5 minutes each. This is passive spaced repetition — your brain is reviewing before you've even started working. Powerful and effortless.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">7:45</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Full Sunday Breakfast (eat more than weekdays)</div><div class="bds">5 eggs + 2.5 cups rice + full-fat milk + 2 bananas + 2 tbsp PB. Sunday is a big output and gym day. More calories = more energy = more built. Take time to eat properly.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~900 kcal · 48g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:45</div><div class="te">9:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA deep session — 3 problems (easy warm-up + 2 mediums)</div><div class="bds">Warm up with 1 easy (15 min), then tackle 2 mediums: 30 min each. Write complexity analysis for ALL three. Sunday = weekly DSA boss mode. This is the session that separates good practice from elite preparation. Push the difficulty.</div></div><div class="dur">2h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA Boss Mode</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:45</div><div class="te">10:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-apple" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack 1 + 15-min break (mandatory between DSA and MERN)</div><div class="bds">Mixed nuts + banana. Short walk outside, fresh air. After 2h of DSA your brain needs a gear shift before the MERN marathon. This short break is not optional — it's what makes the next 3h possible.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:00</div><div class="te">1:00</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-building" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">⚛️ MERN — Major Sunday build session (3h)</div><div class="bds">Your biggest single MERN block of the week. Build a complete, testable feature: design → code → test → commit. Pomodoro 50/10. Aim for 3+ meaningful commits. At the end of 4 months, this is the work you will show in interviews. Build like it matters because it does.</div></div><div class="dur">3h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN 🔥🔥</span></div></div>
+
+  <div class="sec">Afternoon — Second wave</div>
+  <div class="bl"><div class="bt"><div class="ts">1:00</div><div class="te">2:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 2 — Big Sunday Lunch + rest/nap</div><div class="bds">3 cups rice + 200g chicken/beef + dal + vegetable curry. Then 20–30 min nap (set a timer). You've done 5+ hours of deep work. This rest is what makes your afternoon session possible. The nap is a performance investment, not laziness.</div></div><div class="dur">1.5h</div><span class="tag" style="background:#2A1A08;color:#E09438">~920 kcal · 55g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">2:30</div><div class="te">5:00</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-devices" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">⚛️ MERN — Continue or concept deep dive</div><div class="bds">Continue the morning feature OR pick one concept you are weak on (JWT auth, React Query, MongoDB aggregation, Socket.io, Redis caching, AWS S3). Study it via official docs, build a minimal demo, integrate it. One concept mastered beats five skimmed every time.</div></div><div class="dur">2.5h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">5:00</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-walk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack 2 + outdoor walk (mandatory after 7h of screen)</div><div class="bds">Go outside. Walk 15 min minimum. After 7+ hours of coding, your eyes, posture, and dopamine system all need this. Eat nuts + fruit while walking. Your brain consolidates learning during physical movement.</div></div><div class="dur">30m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">5:30</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#1A1030"><i class="ti ti-briefcase" style="font-size:15px;color:#8B6BD8"></i></div><div class="bx"><div class="btl">Career block — apply, network, update portfolio</div><div class="bds">Apply to 2–3 internships OR update LinkedIn with a screenshot of what you built today OR send 2 connection requests to developers you admire OR refine your resume. Small consistent weekly actions over 4 months = a visible professional presence when you graduate.</div></div><div class="dur">1h</div><span class="tag" style="background:#1A1030;color:#8B6BD8">Career</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:30</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel</div><div class="bds">Bananas + PB sandwich + milk + optional protein shake. Same pre-workout formula. Despite doing 9+ hours of mental work today, gym is non-negotiable. The routine holds because you are building discipline as much as muscle.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~520 kcal · 26g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — PULL DAY #2 (weighted, variety)</div><div class="bds">Weighted Pull-ups 4×8 → Barbell Row 4×8 → Single-Arm DB Row 3×10 → Lat Pulldown 3×10 → Rear Delt Fly 3×15 → Preacher Curl 3×10 → Concentration Curl 3×12. Try to beat Tuesday's Pull #1 weights on at least 2 exercises. Progression is the whole game.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">PULL #2 🔥</span></div></div>
+
+  <div class="sec">Post-Gym Night</div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + hydrate</div><div class="bds">750ml water. Sunday Pull Day followed by the start of a new week. You went all in today. That feeling after a complete day — DSA + MERN + career + gym — is what compound effort feels like.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner</div><div class="bds">3 cups rice + 200g protein + 2 eggs + dal + vegetables. Sunday training load is high — your back and biceps need maximum protein tonight to grow over the next 48 hours.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~920 kcal · 62g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Weekly review + plan Monday</div><div class="bds">Answer these 4 questions: What did I build this week? Which DSA patterns did I practice? What am I still weak on? What is my #1 goal for next week? Write in Notion or a text file. This 30-min review multiplies every other hour you invested this week.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:45</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein</div><div class="bds">Warm milk + 2 eggs. Non-negotiable. Tomorrow is Monday — your heaviest day. Pack tomorrow's university snacks before sleeping. Go into Monday fully fed and rested.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">5:30</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 6.5 hours (Monday 5:30 AM alarm set)</div><div class="bds">Pack Monday university snacks before sleeping. Sleep with the satisfaction of a complete day: 2.5h DSA + 5.5h MERN + 1h career + 2h gym. That's a professional-grade output day.</div></div><div class="dur">6.5h</div></div></div>
+
+  <div class="tip">
+    <h4>Sunday: Your most important day — own every hour</h4>
+    <ul>
+      <li>Sunday is a free day with no classes. That makes it the day with the highest potential output of the week — treat it accordingly.</li>
+      <li>The 3h morning MERN build is the backbone of your portfolio. By week 16, those Thursday and Sunday sessions are what you'll be showing in interviews.</li>
+      <li>DSA Boss Mode: push the difficulty. The mediums and hards you attempt Sunday are what build actual interview readiness — not the easy problems.</li>
+      <li>The career block every Sunday: 16 consistent career actions over 4 months outeperform a frantic 2-week application sprint every time.</li>
+      <li>Weekly review (10:15 PM): this is the single highest-leverage 30-min habit in this entire routine. Skip everything else before skipping this.</li>
+    </ul>
+  </div>
+</div><!-- END SUNDAY -->
+
+<!-- ================================================================ -->
+<!-- FRIDAY -->
+<!-- ================================================================ -->
+<div id="fri" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">2h</div><div class="sl">DSA Deep</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">5h</div><div class="sl">MERN Build</div></div>
+    <div class="stat"><div class="sv" style="color:#8B6BD8">1.5h</div><div class="sl">Career</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Legs #2 🦵</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,700</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#2175C9"></div>MERN</div>
+    <div class="leg"><div class="ld" style="background:#8B6BD8"></div>Career</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Meal</div>
+  </div>
+
+  <div class="sec">Morning — Full free day. Treat it like your main workday.</div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">7:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-sun" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Wake up (later start — earned it)</div><div class="bds">Friday is free — no alarm before 7. Slow morning. Proper hydration. Write today's 1 big goal: "I will finish [specific feature] today." One concrete goal for the day creates focus that "I'll do a lot" never does.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:30</div><div class="te">8:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Full Breakfast</div><div class="bds">5 eggs + 2.5 cups rice + full-fat milk + 2 bananas + PB. No rush. Eat properly. This fuels a 7-hour cognitive output day and Leg Day #2 at gym. You need full calories today.</div></div><div class="dur">30m</div><span class="tag" style="background:#2A1A08;color:#E09438">~900 kcal · 48g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">8:00</div><div class="te">10:00</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA deep session — 3 problems (1 easy + 2 mediums)</div><div class="bds">Friday DSA: push problem count. For each problem, write 1 insight note connecting the pattern to a real-world scenario. "This sliding window pattern is used in rate limiters for APIs." Connecting patterns to reality makes them irreversible.</div></div><div class="dur">2h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA Deep</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:00</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-apple" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack + stretch break</div><div class="bds">Mixed nuts + banana. Stand up, walk around for 5 min, do 10 push-ups if you feel it. Light movement between cognitive sessions resets your focus for the next 3-hour MERN block.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">1:15</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-building" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">⚛️ MERN — Major Friday build session (3h)</div><div class="bds">Full project mode. No tutorials. Pomodoro 50/10. Build a complete, working feature by 1:15 PM. Commit early and often. By end of month 1, a working MVP. By month 2, production features. By month 4, a deployable portfolio project that gets you interviews.</div></div><div class="dur">3h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN 🔥🔥</span></div></div>
+
+  <div class="sec">Afternoon — Lunch + second MERN session</div>
+  <div class="bl"><div class="bt"><div class="ts">1:15</div><div class="te">2:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 2 — Lunch + real rest</div><div class="bds">Rice + dal + chicken + vegetables. Then 20-min nap if tired. The afternoon MERN session depends on how well you rest now. The nap is a performance investment, not laziness.</div></div><div class="dur">1h15m</div><span class="tag" style="background:#2A1A08;color:#E09438">~900 kcal · 52g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">2:30</div><div class="te">4:30</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-devices" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">⚛️ MERN — Continue or concept mastery</div><div class="bds">Continue the morning feature OR deep-dive one weak area with official docs and a minimal demo. Target concepts: React Query, Socket.io real-time, Redis caching, JWT refresh tokens, MongoDB aggregation pipelines, Cloudinary/S3 uploads. One mastered > five skimmed.</div></div><div class="dur">2h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">4:30</div><div class="te">5:00</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-walk" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Outdoor walk (non-negotiable after 6h of screen)</div><div class="bds">Walk outside for 25–30 minutes. No phone screen. After 6+ hours of coding, your cognitive capacity drops significantly without physical movement. This walk is literally what makes the career block and gym session possible.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">5:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#1A1030"><i class="ti ti-briefcase" style="font-size:15px;color:#8B6BD8"></i></div><div class="bx"><div class="btl">Career block — apply, profile, network</div><div class="bds">Apply to 3–5 internships on LinkedIn/Glassdoor. Update portfolio with what you built today. Post on LinkedIn: "Built [X feature] this week using [tech]" with a screenshot. 5 such posts over 4 months creates real visibility. Most students wait until they "feel ready" — they never do.</div></div><div class="dur">1.5h</div><span class="tag" style="background:#1A1030;color:#8B6BD8">Career</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">6:30</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel</div><div class="bds">Bananas + PB sandwich + milk. Leg Day #2 tonight. Two leg sessions per week is the most reliable way to build lower body mass. Carb up.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~520 kcal · 26g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — LEG DAY #2 (different exercises from Wednesday)</div><div class="bds">Squats 4×8 (aim to beat Wednesday's weight) → Hack Squat 3×12 → Nordic Curl 3×8 → Walking Lunges 3×12 each → Leg Press 3×12 → Calf Raises 4×15. Two Leg Days per week = 2× the growth rate vs once per week. Elite athletes train legs twice weekly. You're doing it.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">LEGS #2 🦵</span></div></div>
+
+  <div class="sec">Post-Gym Night</div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + hydrate (1L after Leg Day #2)</div><div class="bds">1 liter of water. After your second Leg Day this week, your muscle glycogen stores need maximum replenishment. Stretch hip flexors and quads for 5 min post-shower.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner (biggest meal of Friday)</div><div class="bds">3 cups rice + 220g chicken/beef + 2 eggs + dal + vegetables. After Leg Day #2 + a full day of cognitive work, your body has the highest nutrient demand of the week. Feed that window. This meal directly converts to muscle overnight.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~960 kcal · 65g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Review + plan Saturday (lighter day)</div><div class="bds">Push all commits. Write a brief note: "This week I built [X]. Struggled with [Y]. Next week priority is [Z]." 10 minutes of reflection makes next week 30% more productive. Saturday is lighter — plan to close open loops.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:45</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein</div><div class="bds">Warm milk + 2 eggs. After Leg Day #2, your quads and hamstrings repair overnight. This meal is the raw material for that repair. Same routine. Every. Single. Night.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">7:00</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 8 hours (Saturday starts slow, enjoy it)</div><div class="bds">Set alarm for 7:00–7:30 AM. Friday is your most productive day: DSA + MERN + career + gym. 8 hours of sleep is your reward for going all in and your investment in a productive weekend.</div></div><div class="dur">8h</div></div></div>
+
+  <div class="tip">
+    <h4>Friday: Your main workday — take it seriously</h4>
+    <ul>
+      <li>Friday has no classes, full morning, full afternoon. This is where you do the most important work of your week. Treat it like a professional workday, not a casual day off.</li>
+      <li>Leg Day #2 on Friday: two leg sessions per week is the most effective thing you can do for lower body development. Don't skip Friday legs just because Wednesday was recent.</li>
+      <li>The career block (5–6:30 PM) builds your opportunity pipeline for after graduation. Internships take 3–6 months from application to offer — start now, not in month 4.</li>
+      <li>By the end of 4 months of Fridays: 60+ hours of focused MERN development, 100+ career actions, 120+ DSA problems. That's a career.</li>
+    </ul>
+  </div>
+</div><!-- END FRIDAY -->
+
+<!-- ================================================================ -->
+<!-- SATURDAY -->
+<!-- ================================================================ -->
+<div id="sat" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">1.5h</div><div class="sl">DSA Revision</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">2.5h</div><div class="sl">MERN Cleanup</div></div>
+    <div class="stat"><div class="sv" style="color:#8B6BD8">1.5h</div><div class="sl">Family / Rest</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Arms 💪</div><div class="sl">Gym Split</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">3,400</div><div class="sl">kcal Target</div></div>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:#1D9E75"></div>DSA</div>
+    <div class="leg"><div class="ld" style="background:#2175C9"></div>MERN</div>
+    <div class="leg"><div class="ld" style="background:#E24B4A"></div>Gym</div>
+    <div class="leg"><div class="ld" style="background:#E09438"></div>Meal</div>
+    <div class="leg"><div class="ld" style="background:#8B6BD8"></div>Family/Rest</div>
+  </div>
+
+  <div class="sec">Morning — Slow start, quality work</div>
+  <div class="bl"><div class="bt"><div class="ts">7:30</div><div class="te">8:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍳 Meal 1 — Slow Saturday Breakfast + skim weekly notes</div><div class="bds">Sleep until 7:30. 4–5 eggs + rice + milk + fruit. While eating: skim your DSA notebook from this week — just reading, no solving. This passive spaced repetition costs zero extra effort and meaningfully improves retention before the revision session.</div></div><div class="dur">1h</div><span class="tag" style="background:#2A1A08;color:#E09438">~800 kcal · 42g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">8:30</div><div class="te">10:00</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-refresh" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">DSA revision — redo problems you failed this week</div><div class="bds">Pull out every problem you got wrong or needed hints for this week. Redo them from scratch without looking at the solution. If you still can't solve it, study the pattern, wait 10 min, try again. This is the highest-ROI DSA activity possible. Nothing beats it for retention.</div></div><div class="dur">1.5h</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA Revision</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:00</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-git-commit" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">MERN — Code cleanup + README + documentation</div><div class="bds">Refactor messy code from this week. Write or update your project README: setup instructions, feature list, tech stack, screenshots. Add JSDoc comments to complex functions. This is what employers read before they touch your code. Do it weekly, not at the end of month 4.</div></div><div class="dur">1h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN Cleanup</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">12:30</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-walk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥜 Snack + extended outdoor break</div><div class="bds">Nuts + banana. 20–30 min walk outside. You've done 3h of quality morning work. This break restores the afternoon session. Saturday's outdoor time also gives you sunlight for circadian health, which improves sleep quality for the whole next week.</div></div><div class="dur">1.5h</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~380 kcal · 12g P</span></div></div>
+
+  <div class="sec">Afternoon — Build + family time</div>
+  <div class="bl"><div class="bt"><div class="ts">12:30</div><div class="te">2:00</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-devices" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">MERN — Continued build or concept study</div><div class="bds">Continue a feature from Friday OR do a deep-dive concept study with official docs + demo. Saturday's MERN is lower pressure — use it to consolidate, not to rush new features. Quality over speed on weekends.</div></div><div class="dur">1.5h</div><span class="tag" style="background:#0A1F35;color:#2175C9">MERN</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">2:00</div><div class="te">4:00</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-bowl" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 2 — Lunch + family / social time (genuine rest)</div><div class="bds">Full meal. Then: family, friends, phone calls, errands, anything that is not coding. No guilt — isolation leads to burnout and burnout at month 3 is the #1 reason people quit routines like this. Being human for 1.5 hours makes you better for the other 22.5.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A1A08;color:#E09438">~860 kcal · 48g P</span></div></div>
+
+  <div class="sec">Evening — Gym + wind down</div>
+  <div class="bl"><div class="bt"><div class="ts">6:00</div><div class="te">6:30</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍗 Meal 3 — Pre-workout fuel</div><div class="bds">Bananas + PB + milk. Standard pre-workout. Saturday gym is Arms + Core — lighter than Push/Pull/Legs days. You can focus on mind-muscle connection and technique rather than maximum weight.</div></div><div class="dur">20m</div><span class="tag" style="background:#2A1A08;color:#E09438">~500 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">7:00</div><div class="te">9:00</div></div><div class="bb"><div class="bi" style="background:#2A0F0F"><i class="ti ti-barbell" style="font-size:15px;color:#E24B4A"></i></div><div class="bx"><div class="btl">💪 GYM — ARMS + CORE (lighter, technique-focused)</div><div class="bds">Barbell Curl 4×12 → Incline DB Curl 3×12 → Skull Crushers 3×12 → Rope Pushdown 3×15 → Plank 3×60sec → Cable Crunch 3×15 → Leg Raises 3×15. Focus on mind-muscle connection, not maximum weight. End with 15 min stretching of the whole body. Saturday is also your recovery session.</div></div><div class="dur">2h</div><span class="tag" style="background:#2A0F0F;color:#E24B4A">ARMS + CORE</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:00</div><div class="te">9:30</div></div><div class="bb"><div class="bi" style="background:#1C2128"><i class="ti ti-droplet" style="font-size:15px;color:#6E7681"></i></div><div class="bx"><div class="btl">Shower + hydrate</div><div class="bds">500ml water. Arms day is lighter — enjoy the pump. Your body has been working all week. Tonight is a proper recovery night.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">9:30</div><div class="te">10:15</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-meat" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🍖 Meal 4 — Post-workout dinner</div><div class="bds">Standard post-workout: rice + protein + eggs + dal. Slightly smaller than Leg Day meals is fine — arms and core have less total muscle mass. Focus on high protein content.</div></div><div class="dur">45m</div><span class="tag" style="background:#2A1A08;color:#E09438">~860 kcal · 56g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:15</div><div class="te">10:45</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-notes" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">Plan Sunday + clean your workspace</div><div class="bds">Write: which DSA problems to tackle Sunday, which MERN feature to continue, which career action. Spend 5 min physically cleaning your desk/workspace. A clean environment for Sunday morning removes all friction from starting well.</div></div><div class="dur">30m</div></div></div>
+  <div class="bl"><div class="bt"><div class="ts">10:45</div><div class="te">11:00</div></div><div class="bb"><div class="bi" style="background:#0D2A1C"><i class="ti ti-milk" style="font-size:15px;color:#3BAA7C"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein</div><div class="bds">Warm milk + 2 eggs. Same ritual. Every night. By month 4, this daily habit alone contributes 1–2 kg of additional lean mass compared to skipping it.</div></div><div class="dur">15m</div><span class="tag" style="background:#0D2A1C;color:#3BAA7C">~360 kcal · 24g P</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">11:00</div><div class="te">7:30</div></div><div class="bb"><div class="bi" style="background:#0A1A25"><i class="ti ti-moon" style="font-size:15px;color:#4A7C9E"></i></div><div class="bx"><div class="btl">😴 Sleep — 8.5 hours (weekly full recovery)</div><div class="bds">Saturday night sleep is your weekly deep recovery. Sleeping 8.5h recharges everything for Sunday and the whole next week. Do NOT stay up late Saturday — it breaks the Sunday schedule and then the Monday schedule. The whole chain matters.</div></div><div class="dur">8.5h</div></div></div>
+
+  <div class="tip">
+    <h4>Saturday: Recharge without fully stopping</h4>
+    <ul>
+      <li>Saturday's DSA revision block (redoing failed problems from scratch) is the single most powerful learning technique available. Nothing comes close for long-term retention.</li>
+      <li>MERN cleanup and README writing is unglamorous but separates professional-looking GitHub profiles from amateur ones. Employers look at commit history and README before opening code.</li>
+      <li>The 2-hour family/rest block is not optional. Consistent 7-day high-output weeks burn people out by month 3. This is the safety valve that makes the whole 4 months possible.</li>
+      <li>8.5h sleep Saturday night is your weekly maintenance window. It's an investment in the quality of Sunday, Monday, and everything after.</li>
+    </ul>
+  </div>
+</div><!-- END SATURDAY -->
+
+<!-- ================================================================ -->
+<!-- MINIMAL -->
+<!-- ================================================================ -->
+<div id="min" class="day">
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:#1D9E75">30m</div><div class="sl">Min. DSA</div></div>
+    <div class="stat"><div class="sv" style="color:#2175C9">30m</div><div class="sl">1 Commit</div></div>
+    <div class="stat"><div class="sv" style="color:#E24B4A">Gym?</div><div class="sl">Best effort</div></div>
+    <div class="stat"><div class="sv" style="color:#E09438">STREAK</div><div class="sl">Top Priority</div></div>
+  </div>
+
+  <p style="font-size:12px;color:var(--t2);margin-bottom:14px;line-height:1.7">Exams, illness, family events, exhaustion — life happens. This is your minimum viable day. Its only purpose is to keep the streak alive. A minimal day is not failure — it is smart long-game thinking. Missing 1 day occasionally is fine. Missing 3 consecutive days usually means quitting the routine entirely.</p>
+
+  <div class="sec">The 3 non-negotiables on any day</div>
+  <div class="bl"><div class="bt"><div class="ts">Any</div><div class="te">+30m</div></div><div class="bb"><div class="bi" style="background:#0D2F25"><i class="ti ti-brand-leetcode" style="font-size:15px;color:#1D9E75"></i></div><div class="bx"><div class="btl">1 LeetCode problem — any difficulty, any topic</div><div class="bds">Even an easy one. 20–30 minutes. The goal today is not learning — it is not breaking the habit. Do it first thing before your day gets busy, before excuses accumulate. If you only have 15 minutes, do half the problem and write down your approach.</div></div><div class="dur">30m</div><span class="tag" style="background:#0D2F25;color:#1D9E75">DSA Streak</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">Any</div><div class="te">+20m</div></div><div class="bb"><div class="bi" style="background:#0A1F35"><i class="ti ti-git-commit" style="font-size:15px;color:#2175C9"></i></div><div class="bx"><div class="btl">1 git commit — anything real</div><div class="bds">Add a comment to a function. Fix a small bug. Write 5 lines of a new component. Add a console.log and remove it. Anything real. Push it. The green square on GitHub must not break. One commit per day, 120 days = a GitHub profile that gets noticed.</div></div><div class="dur">20m</div><span class="tag" style="background:#0A1F35;color:#2175C9">Commit</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">Any</div><div class="te">+5m</div></div><div class="bb"><div class="bi" style="background:#1A1030"><i class="ti ti-brand-linkedin" style="font-size:15px;color:#8B6BD8"></i></div><div class="bx"><div class="btl">1 career action — 5 minutes max</div><div class="bds">Like a thoughtful post by a developer. Leave one meaningful comment. Follow a company you want to work for. Send 1 connection request. 5 minutes. That's all. The compounding effect of 120 small career actions is not trivial.</div></div><div class="dur">5m</div><span class="tag" style="background:#1A1030;color:#8B6BD8">Career</span></div></div>
+  <div class="bl"><div class="bt"><div class="ts">Any</div><div class="te">+5m</div></div><div class="bb"><div class="bi" style="background:#2A1A08"><i class="ti ti-egg" style="font-size:15px;color:#E09438"></i></div><div class="bx"><div class="btl">🥛 Before-bed protein (never skip this on bulk)</div><div class="bds">Even on your worst day: warm milk + 2 eggs before bed. You might miss gym, you might not study, but you can always drink milk and eat 2 eggs. If you maintain nothing else of the bulk during a hard week, maintain this.</div></div><div class="dur">10m</div><span class="tag" style="background:#2A1A08;color:#E09438">~360 kcal · 24g P</span></div></div>
+
+  <div class="tip gym-tip">
+    <h4>The minimal day rules</h4>
+    <ul>
+      <li>1 problem + 1 commit + 1 LinkedIn action = the whole day counts. Nothing else required.</li>
+      <li>A minimal day is smart strategy, not failure. Consistent minimal days during hard weeks beat inconsistent all-out days followed by complete breaks.</li>
+      <li>Missing 1 day occasionally is recoverable. Missing 3 consecutive days is the pattern that ends most routines permanently. Use minimal days to prevent this.</li>
+      <li>After a minimal day: do not try to "make up" the lost time the next day. Just resume the normal schedule without guilt or extra pressure. Doubling up causes burnout.</li>
+      <li>Gym on minimal days: if you genuinely cannot go (sick, exhausted, injury), skip it. If you are just tired and unmotivated, do 30 min of light gym instead of 2h. Movement beats inactivity even at reduced intensity.</li>
+      <li>Bulk on minimal days: hit the before-bed protein at minimum. If you miss meals, eat what you can. One bad nutrition day in 120 days is noise. A week of skipped post-workout meals is a problem.</li>
+    </ul>
+  </div>
+</div><!-- END MINIMAL -->
+
+<!-- ================================================================ -->
+<!-- FOOTER -->
+<!-- ================================================================ -->
+<div class="footer">
+  <strong>📍 4-Month Milestone Checkpoints</strong><br>
+  <strong>Month 1:</strong> MERN MVP working locally · DSA easy problems feeling fast · Gym form solid on all major lifts · 1–2 kg gained on scale<br>
+  <strong>Month 2:</strong> MERN full-stack features (auth, CRUD, real-time) · DSA mediums 50% success rate · Gym strength up 15–25% from baseline · 2–4 kg total gained<br>
+  <strong>Month 3:</strong> MERN project near-deployable · DSA mediums consistent · Gym aesthetics visibly improving · Semester performance steady<br>
+  <strong>Month 4:</strong> MERN project deployed + documented · DSA hards attempted · Gym physique transformation visible · Internship interviews or offers in pipeline<br><br>
+  <strong>⚠️ Red flags to self-diagnose:</strong> Consistently sleeping less than 6h → cut something, not sleep · Skipping gym more than 2× per week → schedule is too heavy, adjust · Skipping meals → not going to bulk, period · 3+ minimal days in a row → rest 1 full day, then resume without guilt.
+</div>
+
+</div><!-- end .wrap -->
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.day').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
